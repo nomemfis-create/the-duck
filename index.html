@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE DUCK — портал заказов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Tiny5&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="duck.css">
+<link rel="icon" id="fav" href="data:,">
+</head>
+<body>
+<canvas id="floaters" aria-hidden="true"></canvas>
+<canvas id="mosaic" aria-hidden="true"></canvas>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#hero" data-scroll="hero" aria-label="THE DUCK — наверх"><canvas id="miniLogo"></canvas></a>
+    <nav class="nav" aria-label="Разделы">
+      <button class="nav-b" data-go="projects"><span>Проекты</span></button>
+      <button class="nav-b" data-go="tasks"><span>Задачи</span><em class="nb" id="navTasks">0</em></button>
+      <button class="nav-b" data-go="feed"><span>Лента</span></button>
+    </nav>
+    <div class="top-r">
+      <button class="btn btn-y btn-sm" data-act="compose" id="topNew"><i class="ico" data-ico="plus"></i><span>Задача</span></button>
+      <button class="bell px" data-go="feed" aria-label="Обновления"><i class="ico" data-ico="bell"></i><em class="nb">3</em></button>
+      <div class="me px"><span class="me-ava" id="meAva"></span><span class="me-n">Кряк Студио</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="scene" id="scene" aria-hidden="true"></div>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="hero-in">
+    <h1 class="logo" id="logo" aria-label="THE DUCK"></h1>
+    <p class="tagline"><i class="ico" data-ico="duck"></i><span>Портал заказов</span></p>
+
+    <form class="composer card" id="composer" autocomplete="off" novalidate>
+      <div class="c-head">
+        <h2 class="ph" data-text="НОВАЯ ЗАДАЧА">Новая задача</h2>
+      </div>
+      <div class="types" role="radiogroup" aria-label="Тип задачи" id="types">
+        <button type="button" class="type is-on" role="radio" aria-checked="true" data-type="game"><span class="type-ico"><i class="ico" data-ico="game"></i></span><span>Игра</span></button>
+        <button type="button" class="type" role="radio" aria-checked="false" data-type="model"><span class="type-ico"><i class="ico" data-ico="cube"></i></span><span>Модель</span></button>
+        <button type="button" class="type" role="radio" aria-checked="false" data-type="fix"><span class="type-ico"><i class="ico" data-ico="wrench"></i></span><span>Правка</span></button>
+        <button type="button" class="type" role="radio" aria-checked="false" data-type="ask"><span class="type-ico"><i class="ico" data-ico="ask"></i></span><span>Вопрос</span></button>
+      </div>
+      <div class="field" id="field">
+        <textarea id="taskText" rows="3" maxlength="1000" placeholder="Что сделать? Например: питомец-утёнок в магазин"></textarea>
+        <div class="files" id="files"></div>
+        <div class="field-bar">
+          <label class="attach"><input type="file" id="fileIn" multiple hidden><i class="ico" data-ico="clip"></i><span>Файлы</span></label>
+          <span class="hint" id="hint">Опиши задачу хотя бы парой слов</span>
+          <span class="count" id="count">0 / 1000</span>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="dd" id="dd">
+          <button type="button" class="dd-b px" id="ddB" aria-haspopup="listbox" aria-expanded="false"><canvas class="dd-th" width="24" height="14"></canvas><span class="dd-l"><small>Проект</small><b id="ddName">Пруд питомцев</b></span><i class="ico dd-ar" data-ico="arrow"></i></button>
+          <ul class="dd-m px" id="ddM" role="listbox"></ul>
+        </div>
+        <div class="seg px" id="due" role="radiogroup" aria-label="Срок">
+          <i class="seg-ind" aria-hidden="true"></i>
+          <button type="button" role="radio" data-due="calm" aria-checked="false">Не горит</button>
+          <button type="button" role="radio" data-due="week" aria-checked="true" class="is-on">Неделя</button>
+          <button type="button" role="radio" data-due="fire" aria-checked="false"><i class="ico" data-ico="fire"></i>Срочно</button>
+        </div>
+        <button type="submit" class="btn btn-y btn-lg send" id="send"><span>Отправить</span><i class="ico" data-ico="send"></i></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="wrap stats" id="stats" aria-label="Сводка">
+  <button class="stat px" data-stat="work" data-go="tasks" data-col="work"><span class="s-ico s-y"><i class="ico" data-ico="clock"></i></span><b class="num" data-n="0">0</b><span class="s-l">в работе</span></button>
+  <button class="stat px" data-stat="review" data-go="tasks" data-col="review"><span class="s-ico s-b"><i class="ico" data-ico="eye"></i></span><b class="num" data-n="0">0</b><span class="s-l">ждут проверки</span></button>
+  <button class="stat px" data-stat="ready" data-go="projects" data-filter="ready"><span class="s-ico s-g"><i class="ico" data-ico="play"></i></span><b class="num" data-n="0">0</b><span class="s-l">готово к игре</span></button>
+  <button class="stat px" data-stat="new" data-go="tasks" data-col="new"><span class="s-ico s-o"><i class="ico" data-ico="spark"></i></span><b class="num" data-n="0">0</b><span class="s-l">новых задач</span></button>
+</section>
+
+<section class="wrap board" id="board">
+  <div class="tabs px" role="tablist" id="tabs">
+    <i class="tab-ind" id="tabInd" aria-hidden="true"></i>
+    <button class="tab is-on" role="tab" aria-selected="true" data-view="projects"><i class="ico" data-ico="grid"></i><span>Проекты</span><em id="tcP">0</em></button>
+    <button class="tab" role="tab" aria-selected="false" data-view="tasks"><i class="ico" data-ico="list"></i><span>Задачи</span><em id="tcT">0</em></button>
+    <button class="tab" role="tab" aria-selected="false" data-view="feed"><i class="ico" data-ico="feed"></i><span>Лента</span><em id="tcF">0</em></button>
+  </div>
+
+  <div class="views" id="views">
+    <div class="view is-on" id="v-projects" role="tabpanel">
+      <div class="v-head">
+        <h2 class="ph" data-text="ПРОЕКТЫ">Проекты</h2>
+        <div class="chips" id="pf">
+          <button class="chip is-on" data-f="all">Все</button>
+          <button class="chip" data-f="game">Игры</button>
+          <button class="chip" data-f="model">Модели</button>
+          <button class="chip" data-f="ready">Готово</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="view" id="v-tasks" role="tabpanel" hidden>
+      <div class="v-head">
+        <h2 class="ph" data-text="ЗАДАЧИ">Задачи</h2>
+        <button class="btn btn-w btn-sm" data-act="compose"><i class="ico" data-ico="plus"></i><span>Новая</span></button>
+      </div>
+      <div class="kanban" id="kanban"></div>
+    </div>
+
+    <div class="view" id="v-feed" role="tabpanel" hidden>
+      <div class="v-head">
+        <h2 class="ph" data-text="ЛЕНТА">Лента</h2>
+      </div>
+      <ol class="feed" id="feed"></ol>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <canvas id="meadow" aria-hidden="true"></canvas>
+  <div class="foot-band">
+    <div class="foot-in wrap">
+      <canvas id="footLogo" aria-label="THE DUCK"></canvas>
+      <p class="foot-t">Игры и модели для Roblox</p>
+      <div class="foot-l">
+        <button class="btn btn-w btn-sm" data-toast="Откроем чат в Discord"><i class="ico" data-ico="chat"></i><span>Discord</span></button>
+        <button class="btn btn-w btn-sm" data-toast="Откроем чат в Telegram"><i class="ico" data-ico="send"></i><span>Telegram</span></button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="m-back" data-close></div>
+  <div class="m-card card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="m-x px" data-close aria-label="Закрыть"><i class="ico" data-ico="close"></i></button>
+    <div class="m-cover"><canvas id="mCover"></canvas></div>
+    <div class="m-body">
+      <div class="m-top"><span class="st" id="mSt"></span><span class="kind" id="mKind"></span></div>
+      <h3 id="mTitle"></h3>
+      <p class="m-meta" id="mMeta"></p>
+      <div class="steps-l" id="mStepL"></div>
+      <ol class="steps" id="mSteps"></ol>
+      <ul class="vers" id="mVers"></ul>
+      <div class="m-act" id="mAct"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="pixel.js"></script>
+<script src="world.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
